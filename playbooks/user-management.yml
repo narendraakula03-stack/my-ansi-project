@@ -1,0 +1,22 @@
+---
+- name: Linux User Management
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create Narendra user
+      ansible.builtin.user:
+        name: narendra
+        state: present
+        shell: /bin/bash
+
+    - name: Verify user
+      ansible.builtin.command: id narendra
+      register: user_info
+      changed_when: false
+
+    - name: Display user information
+      ansible.builtin.debug:
+        msg: "{{ user_info.stdout }}"
+
