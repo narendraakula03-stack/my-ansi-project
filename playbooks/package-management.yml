@@ -1,0 +1,31 @@
+---
+- name: package management
+  hosts: all
+  become: yes
+  gather_facts: true
+
+
+  tasks:
+  - name: Install Apache
+    ansible.builtin.package:
+      name: httpd
+      state: present
+
+
+
+  - name: Install Git
+    ansible.builtin.package:
+      name: git
+      state: present
+
+
+  - name: Install Wget
+    ansible.builtin.package:
+      name: wget
+      state: present
+
+
+  - name: update all package
+    ansible.builtin.package:
+      name: '*'
+      state: latest
