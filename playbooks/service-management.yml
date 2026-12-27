@@ -1,0 +1,39 @@
+---
+- name: Linux service Management
+  hosts: all
+  become: true
+  gather_facts: true
+
+
+  tasks:
+    - name: start HTTPD service
+      ansible.builtin.service:
+        name: httpd
+        state: started
+
+
+    - name: Enable HTTPD service
+      ansible.builtin.service:
+        name: httpd
+        enabled: yes
+
+
+    - name: restart HTTPD service
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+
+
+    - name: check HTTPD service status
+      ansible.builtin.command:
+        cmd: systemctl status httpd
+        register: out
+        changed_when: false
+
+
+    - name: display HTTPD status
+      ansible.builtin.debug:
+
+        vars: https status.stdout
+
+
