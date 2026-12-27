@@ -1,22 +1,27 @@
 ---
-- name: Linux User Management
-  hosts: localhost
-  become: true
-  gather_facts: false
+- name: User Management
+  hosts: local
+  become: yes
 
   tasks:
+    - name: Create DevOps group
+      ansible.builtin.group:
+        name: devops
+        state: present
+
     - name: Create Narendra user
       ansible.builtin.user:
         name: narendra
+        groups: devops
+        append: yes
+        create_home: yes
         state: present
-        shell: /bin/bash
 
-    - name: Verify user
-      ansible.builtin.command: id narendra
-      register: user_info
-      changed_when: false
-
-    - name: Display user information
-      ansible.builtin.debug:
-        msg: "{{ user_info.stdout }}"
+    - name: Create Vamsi user
+      ansible.builtin.user:
+        name: vamsi
+        groups: devops
+        append: yes
+        create_home: yes
+        state: present
 
