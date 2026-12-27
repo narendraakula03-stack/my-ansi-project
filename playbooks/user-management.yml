@@ -1,6 +1,6 @@
 ---
 - name: User Management
-  hosts: localhost
+  hosts: all
   become: yes
 
   tasks:
